@@ -72,7 +72,7 @@
   </div>
           <div class="nav-menu">
     <a href="/ejemplo" class="nav-item">📊 Dashboard</a>
-    <a href="/lotes" class="nav-item">🗺️ Agregar lotes e imagenes</a>
+
   </div>
 </div>
 

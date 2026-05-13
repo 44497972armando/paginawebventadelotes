@@ -109,7 +109,11 @@
 <div class="main-content">
   <div class="header">
     <h1>Inventario de Lotes por Zonas</h1>
-    <a href="/lote-nuevo" class="btn-primary">+ Nuevo Lote</a>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <input type="text" id="districtFilter" placeholder="🔍 Filtrar por distrito..." oninput="renderLotes()" style="padding: 10px 15px; border: 2px solid #e5e7eb; border-radius: 50px; font-size: 14px; outline: none; width: 250px;">
+      <a href="/lote-nuevo" class="btn-primary">+ Nuevo Lote</a>
+    </div>
+
   </div>
 
   <div class="tabs" id="zoneTabs">
@@ -163,9 +167,14 @@
           <input type="number" id="editPrecio" required>
         </div>
         <div class="form-group">
+          <label>Distrito</label>
+          <input type="text" id="editDistrito" placeholder="Ej: El Tambo, Chilca, etc.">
+        </div>
+        <div class="form-group">
           <label>Tipo</label>
           <input type="text" id="editTipo" required>
         </div>
+
         <div class="form-group full">
           <label>Descripción</label>
           <textarea id="editDesc" rows="3" required></textarea>
@@ -191,11 +200,12 @@
 <script>
   // Datos por defecto si el localStorage está vacío (Tomados del catálogo público)
   const defaultLotes = [
-    { id: 'l1', nombre: 'Lote Residencial El Tambo', zona: 'Huancayo', area: '200', precio: '20000', tipo: 'Urbano', descripcion: 'Terreno plano en zona residencial, cerca al centro comercial. Servicios básicos disponibles.', foto: 'https://media.istockphoto.com/id/1324257674/es/foto/parcela-de-terreno-en-vista-a%C3%A9rea.jpg?s=1024x1024&w=is&k=20&c=7VeGkTeN80NJwv3_0ttAFZ2Bd_GD1BQiNoLqca5ISgQ=' },
-    { id: 'l2', nombre: 'Lote Campo Ferial', zona: 'Huancayo', area: '250', precio: '20000', tipo: 'Comercial', descripcion: 'A pasos del Campo Ferial de Huancayo. Excelente ubicación para comercio o vivienda.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Valle_del_Mantaro.jpg/640px-Valle_del_Mantaro.jpg' },
-    { id: 'l3', nombre: 'Lote Vista al Lago de Paca', zona: 'Jauja', area: '300', precio: '20000', tipo: 'Semirural', descripcion: 'Espectacular lote con vista al lago de Paca. Clima inigualable, entorno natural privilegiado.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Laguna_de_Paca_Jauja.jpg/640px-Laguna_de_Paca_Jauja.jpg' },
-    { id: 'l4', nombre: 'Lote Urb. Los Jardines', zona: 'Concepción', area: '200', precio: '20000', tipo: 'Urbano', descripcion: 'Urbanización nueva con todos los servicios. Tranquila, segura y con buenas vías de acceso.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Valle_del_Mantaro.jpg/640px-Valle_del_Mantaro.jpg' },
-    { id: 'l5', nombre: 'Lote Ecológico Mito', zona: 'Mito', area: '400', precio: '20000', tipo: 'Agrícola', descripcion: 'Zona ecológica privilegiada, aire puro y vegetación abundante. Perfecto para ecoturismo o descanso.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Junin_landscape_%28Peru%29.jpg/640px-Junin_landscape_%28Peru%29.jpg' }
+    { id: 'l1', nombre: 'Lote Residencial El Tambo', zona: 'Huancayo', distrito: 'El Tambo', area: '200', precio: '20000', tipo: 'Urbano', descripcion: 'Terreno plano en zona residencial, cerca al centro comercial. Servicios básicos disponibles.', foto: 'https://media.istockphoto.com/id/1324257674/es/foto/parcela-de-terreno-en-vista-a%C3%A9rea.jpg?s=1024x1024&w=is&k=20&c=7VeGkTeN80NJwv3_0ttAFZ2Bd_GD1BQiNoLqca5ISgQ=' },
+    { id: 'l2', nombre: 'Lote Campo Ferial', zona: 'Huancayo', distrito: 'Huancayo', area: '250', precio: '20000', tipo: 'Comercial', descripcion: 'A pasos del Campo Ferial de Huancayo. Excelente ubicación para comercio o vivienda.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Valle_del_Mantaro.jpg/640px-Valle_del_Mantaro.jpg' },
+    { id: 'l3', nombre: 'Lote Vista al Lago de Paca', zona: 'Jauja', distrito: 'Paca', area: '300', precio: '20000', tipo: 'Semirural', descripcion: 'Espectacular lote con vista al lago de Paca. Clima inigualable, entorno natural privilegiado.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Laguna_de_Paca_Jauja.jpg/640px-Laguna_de_Paca_Jauja.jpg' },
+    { id: 'l4', nombre: 'Lote Urb. Los Jardines', zona: 'Concepción', distrito: 'Concepción', area: '200', precio: '20000', tipo: 'Urbano', descripcion: 'Urbanización nueva con todos los servicios. Tranquila, segura y con buenas vías de acceso.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Valle_del_Mantaro.jpg/640px-Valle_del_Mantaro.jpg' },
+    { id: 'l5', nombre: 'Lote Ecológico Mito', zona: 'Mito', distrito: 'Mito', area: '400', precio: '20000', tipo: 'Agrícola', descripcion: 'Zona ecológica privilegiada, aire puro y vegetación abundante. Perfecto para ecoturismo o descanso.', foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Junin_landscape_%28Peru%29.jpg/640px-Junin_landscape_%28Peru%29.jpg' }
+
   ];
 
   if (!localStorage.getItem('lotes')) {
@@ -222,11 +232,17 @@
   function renderLotes() {
     const lotes = JSON.parse(localStorage.getItem('lotes')) || [];
     const container = document.getElementById('lotsContainer');
+    const districtFilter = document.getElementById('districtFilter').value.toLowerCase();
     
-    // Filtrar por zona
-    const lotesFiltrados = lotes.filter(l => l.zona === currentZone);
+    // Filtrar por zona y distrito
+    const lotesFiltrados = lotes.filter(l => {
+      const matchZone = l.zona === currentZone;
+      const matchDistrict = (l.distrito || '').toLowerCase().includes(districtFilter);
+      return matchZone && matchDistrict;
+    });
 
     if (lotesFiltrados.length === 0) {
+
       container.innerHTML = `
         <div class="empty-state">
           <span>🍃</span>
@@ -252,9 +268,10 @@
             <img src="${fotoUrl}" id="img-${l.id}" alt="${l.nombre}" onerror="this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
           </div>
           <div class="card-body">
-            <div class="card-zone">📍 ${l.zona}</div>
+            <div class="card-zone">📍 ${l.zona} <span style="color:var(--gray); font-weight:400;">— ${l.distrito || 'Sin distrito'}</span></div>
             <div class="card-name editable-item" contenteditable="true" oninput="updateLoteField('${l.id}', 'nombre', this.innerText)">${l.nombre}</div>
             <div class="card-desc editable-item" contenteditable="true" oninput="updateLoteField('${l.id}', 'descripcion', this.innerText)">${l.descripcion}</div>
+
             <div class="card-specs">
               <span class="spec">📐 <span contenteditable="true" oninput="updateLoteField('${l.id}', 'area', this.innerText)">${l.area}</span> m²</span>
               <span class="spec">🏷️ <span contenteditable="true" oninput="updateLoteField('${l.id}', 'tipo', this.innerText)">${l.tipo}</span></span>
@@ -308,7 +325,9 @@
     document.getElementById('editId').value = lote.id;
     document.getElementById('editNombre').value = lote.nombre;
     document.getElementById('editZona').value = lote.zona;
+    document.getElementById('editDistrito').value = lote.distrito || '';
     document.getElementById('editArea').value = lote.area;
+
     document.getElementById('editPrecio').value = lote.precio;
     document.getElementById('editTipo').value = lote.tipo;
     document.getElementById('editDesc').value = lote.descripcion;
@@ -343,7 +362,9 @@
     if (idx !== -1) {
       lotes[idx].nombre = document.getElementById('editNombre').value;
       lotes[idx].zona = document.getElementById('editZona').value;
+      lotes[idx].distrito = document.getElementById('editDistrito').value;
       lotes[idx].area = document.getElementById('editArea').value;
+
       lotes[idx].precio = document.getElementById('editPrecio').value;
       lotes[idx].tipo = document.getElementById('editTipo').value;
       lotes[idx].descripcion = document.getElementById('editDesc').value;

@@ -78,7 +78,9 @@
   </div>
           <div class="nav-menu">
     <a href="/ejemplo" class="nav-item">📊 Dashboard</a>
-    <a href="/lotes" class="nav-item">🗺️ Agregar lotes e imagenes</a>
+    <a href="/admin/inventory" class="nav-item">🗺️ Inventario de Lotes</a>
+
+
   </div>
 </div>
 

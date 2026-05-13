@@ -11,12 +11,30 @@ export default function Welcome({
     const { auth } = usePage().props;
     const { scrollY } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
+    const [projects, setProjects] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const updateScrolled = () => setIsScrolled(window.scrollY > 50);
         window.addEventListener('scroll', updateScrolled);
         return () => window.removeEventListener('scroll', updateScrolled);
     }, []);
+
+    useEffect(() => {
+        fetchProjects();
+    }, []);
+
+    const fetchProjects = async () => {
+        try {
+            const response = await fetch('/api/v1/web/projects');
+            const data = await response.json();
+            setProjects(data.data.slice(0, 6)); // Mostrar máximo 6 proyectos
+        } catch (error) {
+            console.error('Error fetching projects:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const fadeInUp = {
         initial: { opacity: 0, y: 60 },
@@ -252,51 +270,76 @@ export default function Welcome({
                             whileInView="animate"
                             viewport={{ once: true }}
                         >
-                            {[
-                                {
-                                    name: "Valle del Sol",
-                                    location: "Zona Norte - Ciudad de México",
-                                    price: "Desde $2,500,000 MXN",
-                                    image: "🏙️"
-                                },
-                                {
-                                    name: "Costa Pacifica",
-                                    location: "Puerto Vallarta, Jalisco",
-                                    price: "Desde $1,800,000 MXN",
-                                    image: "🏖️"
-                                },
-                                {
-                                    name: "Sierra Nevada",
-                                    location: "Monterrey, Nuevo León",
-                                    price: "Desde $3,200,000 MXN",
-                                    image: "⛰️"
-                                }
-                            ].map((project, index) => (
-                                <motion.div
-                                    key={index}
-                                    className="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
-                                    variants={fadeInUp}
-                                    whileHover={{ y: -10 }}
-                                >
-                                    <div className="h-48 bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-6xl">
-                                        {project.image}
-                                    </div>
-                                    <div className="p-6">
-                                        <h3 className="text-2xl font-bold text-slate-900 mb-2">{project.name}</h3>
-                                        <p className="text-slate-600 mb-4">{project.location}</p>
-                                        <div className="flex justify-between items-center">
-                                            <span className="text-2xl font-bold text-amber-400">{project.price}</span>
-                                            <motion.button
-                                                className="bg-slate-900 text-white px-6 py-2 rounded-full font-semibold hover:bg-slate-800 transition-colors"
-                                                whileHover={{ scale: 1.05 }}
-                                                whileTap={{ scale: 0.95 }}
-                                            >
-                                                Ver Detalles
-                                            </motion.button>
+                            {loading ? (
+                                // Loading state
+                                Array.from({ length: 3 }).map((_, index) => (
+                                    <motion.div
+                                        key={index}
+                                        className="bg-slate-50 rounded-2xl overflow-hidden shadow-lg animate-pulse"
+                                        variants={fadeInUp}
+                                    >
+                                        <div className="h-48 bg-slate-200"></div>
+                                        <div className="p-6">
+                                            <div className="h-6 bg-slate-200 rounded mb-2"></div>
+                                            <div className="h-4 bg-slate-200 rounded mb-4"></div>
+                                            <div className="flex justify-between items-center">
+                                                <div className="h-6 bg-slate-200 rounded w-24"></div>
+                                                <div className="h-8 bg-slate-200 rounded-full w-24"></div>
+                                            </div>
                                         </div>
-                                    </div>
-                                </motion.div>
-                            ))}
+                                    </motion.div>
+                                ))
+                            ) : projects.length > 0 ? (
+                                projects.map((project, index) => (
+                                    <motion.div
+                                        key={project.id}
+                                        className="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+                                        variants={fadeInUp}
+                                        whileHover={{ y: -10 }}
+                                    >
+                                        <div className="h-48 bg-slate-200 overflow-hidden">
+                                            {project.images && project.images.length > 0 ? (
+                                                <img
+                                                    src={project.images[0].url}
+                                                    alt={project.name}
+                                                    className="w-full h-full object-cover"
+                                                    onError={(e) => {
+                                                        e.target.style.display = 'none';
+                                                        e.target.nextSibling.style.display = 'flex';
+                                                    }}
+                                                />
+                                            ) : null}
+                                            <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-slate-200 to-slate-300"
+                                                 style={{ display: project.images && project.images.length > 0 ? 'none' : 'flex' }}>
+                                                🏠
+                                            </div>
+                                        </div>
+                                        <div className="p-6">
+                                            <h3 className="text-2xl font-bold text-slate-900 mb-2">{project.name}</h3>
+                                            <p className="text-slate-600 mb-4">{project.location}</p>
+                                            <div className="flex justify-between items-center">
+                                                <div>
+                                                    <span className="text-sm text-slate-500">{project.free_lots_count} lotes disponibles</span>
+                                                    <div className="text-lg font-bold text-amber-400">
+                                                        {project.project_type?.name}
+                                                    </div>
+                                                </div>
+                                                <a
+                                                    href={`/proyecto/${project.id}`}
+                                                    className="bg-slate-900 text-white px-6 py-2 rounded-full font-semibold hover:bg-slate-800 transition-colors inline-flex items-center justify-center"
+                                                >
+                                                    Ver Detalles
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                ))
+                            ) : (
+                                // No projects state
+                                <div className="col-span-3 text-center py-12">
+                                    <p className="text-slate-500 text-lg">No hay proyectos disponibles en este momento.</p>
+                                </div>
+                            )}
                         </motion.div>
                     </div>
                 </section>
