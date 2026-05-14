@@ -1,7 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import { dashboard, login, register } from '@/routes';
-import { useState, useEffect } from 'react';
 
 export default function Welcome({
     canRegister = true,
@@ -9,85 +7,29 @@ export default function Welcome({
     canRegister?: boolean;
 }) {
     const { auth } = usePage().props;
-    const { scrollY } = useScroll();
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [projects, setProjects] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const updateScrolled = () => setIsScrolled(window.scrollY > 50);
-        window.addEventListener('scroll', updateScrolled);
-        return () => window.removeEventListener('scroll', updateScrolled);
-    }, []);
-
-    useEffect(() => {
-        fetchProjects();
-    }, []);
-
-    const fetchProjects = async () => {
-        try {
-            const response = await fetch('/api/v1/web/projects');
-            const data = await response.json();
-            setProjects(data.data.slice(0, 6)); // Mostrar máximo 6 proyectos
-        } catch (error) {
-            console.error('Error fetching projects:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const fadeInUp = {
-        initial: { opacity: 0, y: 60 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.6 }
-    };
-
-    const staggerContainer = {
-        animate: {
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
 
     return (
         <>
-            <Head title="TerraInvest - Invierte en Tu Futuro" />
-            <div className="min-h-screen bg-white">
-                {/* Navbar */}
-                <motion.nav
-                    className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-                        isScrolled
-                            ? 'bg-slate-900/95 backdrop-blur-md shadow-lg'
-                            : 'bg-transparent'
-                    }`}
-                    initial={{ y: -100 }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.5 }}
-                >
+            <Head title="RealtyHub - Tu Hogar Ideal" />
+            <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+                {/* Header */}
+                <header className="bg-white dark:bg-gray-800 shadow-sm">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex justify-between items-center py-4">
-                            <motion.div
-                                className="flex items-center"
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ type: "spring", stiffness: 400 }}
-                            >
-                                <h1 className="text-2xl font-bold text-amber-400">TerraInvest</h1>
-                            </motion.div>
-
-                            <div className="hidden md:flex items-center space-x-8">
-                                <a href="#inicio" className={`transition-colors ${isScrolled ? 'text-white hover:text-amber-400' : 'text-slate-700 hover:text-amber-400'}`}>Inicio</a>
-                                <a href="#proyectos" className={`transition-colors ${isScrolled ? 'text-white hover:text-amber-400' : 'text-slate-700 hover:text-amber-400'}`}>Proyectos</a>
-                                <a href="#nosotros" className={`transition-colors ${isScrolled ? 'text-white hover:text-amber-400' : 'text-slate-700 hover:text-amber-400'}`}>Nosotros</a>
-                                <a href="#testimonios" className={`transition-colors ${isScrolled ? 'text-white hover:text-amber-400' : 'text-slate-700 hover:text-amber-400'}`}>Testimonios</a>
-                                <a href="#contacto" className={`transition-colors ${isScrolled ? 'text-white hover:text-amber-400' : 'text-slate-700 hover:text-amber-400'}`}>Contacto</a>
+                            <div className="flex items-center">
+                                <h1 className="text-2xl font-bold text-blue-600">RealtyHub</h1>
                             </div>
-
+                            <nav className="hidden md:flex space-x-8">
+                                <a href="#home" className="text-gray-700 hover:text-blue-600 dark:text-gray-300">Inicio</a>
+                                <a href="#services" className="text-gray-700 hover:text-blue-600 dark:text-gray-300">Servicios</a>
+                                <a href="#properties" className="text-gray-700 hover:text-blue-600 dark:text-gray-300">Propiedades</a>
+                                <a href="#contact" className="text-gray-700 hover:text-blue-600 dark:text-gray-300">Contacto</a>
+                            </nav>
                             <div className="flex items-center space-x-4">
                                 {auth.user ? (
                                     <Link
                                         href={dashboard()}
-                                        className="bg-amber-400 text-slate-900 px-6 py-2 rounded-full font-semibold hover:bg-amber-300 transition-colors shadow-lg"
+                                        className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
                                     >
                                         Dashboard
                                     </Link>
@@ -95,490 +37,235 @@ export default function Welcome({
                                     <>
                                         <Link
                                             href={login()}
-                                            className={`transition-colors ${isScrolled ? 'text-white hover:text-amber-400' : 'text-slate-700 hover:text-amber-400'}`}
+                                            className="text-gray-700 hover:text-blue-600 dark:text-gray-300"
                                         >
                                             Iniciar Sesión
                                         </Link>
                                         {canRegister && (
-                                            <motion.button
-                                                className="bg-amber-400 text-slate-900 px-6 py-2 rounded-full font-semibold hover:bg-amber-300 transition-colors shadow-lg"
-                                                whileHover={{ scale: 1.05 }}
-                                                whileTap={{ scale: 0.95 }}
+                                            <Link
+                                                href={register()}
+                                                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
                                             >
-                                                Cotizar Ahora
-                                            </motion.button>
+                                                Registrarse
+                                            </Link>
                                         )}
                                     </>
                                 )}
                             </div>
                         </div>
                     </div>
-                </motion.nav>
+                </header>
 
                 {/* Hero Section */}
-                <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-                    {/* Background Image */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-                        <div className="absolute inset-0 opacity-20" style={{
-                            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
-                                             radial-gradient(circle at 75% 75%, rgba(212, 175, 55, 0.05) 0%, transparent 50%)`,
-                            backgroundSize: '60px 60px'
-                        }}></div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
-                    </div>
-
-                    <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                        >
-                            <motion.h1
-                                className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 0.4 }}
-                            >
-                                Invierte Hoy en
-                                <span className="block text-amber-400">Tu Futuro</span>
-                            </motion.h1>
-
-                            <motion.p
-                                className="text-xl md:text-2xl text-slate-300 mb-12 max-w-3xl mx-auto leading-relaxed"
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 0.6 }}
-                            >
-                                Compra lotes y terrenos con alta valorización en las mejores zonas.
-                                <span className="text-amber-400 font-semibold">¡Oportunidad limitada!</span>
-                            </motion.p>
-
-                            <motion.div
-                                className="flex flex-col sm:flex-row gap-6 justify-center"
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 0.8 }}
-                            >
-                                <motion.button
-                                    className="bg-amber-400 text-slate-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-amber-300 transition-colors shadow-2xl"
-                                    whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(212, 175, 55, 0.3)" }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    Ver Proyectos
-                                </motion.button>
-                                <motion.button
-                                    className="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-slate-900 transition-all shadow-xl"
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    Agenda una Visita
-                                </motion.button>
-                            </motion.div>
-                        </motion.div>
-                    </div>
-
-                    {/* Scroll Indicator */}
-                    <motion.div
-                        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-                        animate={{ y: [0, 10, 0] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                    >
-                        <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-                            <div className="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
-                        </div>
-                    </motion.div>
-                </section>
-
-                {/* Beneficios Section */}
-                <section className="py-20 bg-slate-50">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <motion.div
-                            className="text-center mb-16"
-                            {...fadeInUp}
-                        >
-                            <h2 className="text-4xl font-bold text-slate-900 mb-4">
-                                ¿Por qué invertir con nosotros?
-                            </h2>
-                            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-                                Descubre las ventajas que hacen de TerraInvest tu mejor opción para invertir en bienes raíces
+                <section id="home" className="relative bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+                    <div className="absolute inset-0 bg-black opacity-50"></div>
+                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                        <div className="text-center">
+                            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+                                Encuentra Tu Hogar Ideal
+                            </h1>
+                            <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                                Descubre las mejores propiedades en venta y alquiler. Tu hogar perfecto te está esperando.
                             </p>
-                        </motion.div>
-
-                        <motion.div
-                            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-                            variants={staggerContainer}
-                            initial="initial"
-                            whileInView="animate"
-                            viewport={{ once: true }}
-                        >
-                            {[
-                                {
-                                    icon: "📈",
-                                    title: "Alta Valorización",
-                                    description: "Terrenos en zonas de crecimiento garantizado con retornos superiores al 25% anual"
-                                },
-                                {
-                                    icon: "🛡️",
-                                    title: "Documentación Segura",
-                                    description: "Todos nuestros proyectos cuentan con títulos de propiedad claros y verificados"
-                                },
-                                {
-                                    icon: "📍",
-                                    title: "Ubicaciones Estratégicas",
-                                    description: "Proyectos ubicados en áreas con alto potencial de desarrollo urbano"
-                                },
-                                {
-                                    icon: "💰",
-                                    title: "Financiamiento Accesible",
-                                    description: "Planes de pago flexibles y opciones de financiamiento bancario"
-                                }
-                            ].map((benefit, index) => (
-                                <motion.div
-                                    key={index}
-                                    className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-                                    variants={fadeInUp}
-                                    whileHover={{ y: -5 }}
-                                >
-                                    <div className="text-4xl mb-4">{benefit.icon}</div>
-                                    <h3 className="text-xl font-bold text-slate-900 mb-3">{benefit.title}</h3>
-                                    <p className="text-slate-600">{benefit.description}</p>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* Proyectos Destacados */}
-                <section id="proyectos" className="py-20 bg-white">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <motion.div
-                            className="text-center mb-16"
-                            {...fadeInUp}
-                        >
-                            <h2 className="text-4xl font-bold text-slate-900 mb-4">
-                                Proyectos Destacados
-                            </h2>
-                            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-                                Descubre nuestras mejores oportunidades de inversión inmobiliaria
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-                            variants={staggerContainer}
-                            initial="initial"
-                            whileInView="animate"
-                            viewport={{ once: true }}
-                        >
-                            {loading ? (
-                                // Loading state
-                                Array.from({ length: 3 }).map((_, index) => (
-                                    <motion.div
-                                        key={index}
-                                        className="bg-slate-50 rounded-2xl overflow-hidden shadow-lg animate-pulse"
-                                        variants={fadeInUp}
-                                    >
-                                        <div className="h-48 bg-slate-200"></div>
-                                        <div className="p-6">
-                                            <div className="h-6 bg-slate-200 rounded mb-2"></div>
-                                            <div className="h-4 bg-slate-200 rounded mb-4"></div>
-                                            <div className="flex justify-between items-center">
-                                                <div className="h-6 bg-slate-200 rounded w-24"></div>
-                                                <div className="h-8 bg-slate-200 rounded-full w-24"></div>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                ))
-                            ) : projects.length > 0 ? (
-                                projects.map((project, index) => (
-                                    <motion.div
-                                        key={project.id}
-                                        className="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
-                                        variants={fadeInUp}
-                                        whileHover={{ y: -10 }}
-                                    >
-                                        <div className="h-48 bg-slate-200 overflow-hidden">
-                                            {project.images && project.images.length > 0 ? (
-                                                <img
-                                                    src={project.images[0].url}
-                                                    alt={project.name}
-                                                    className="w-full h-full object-cover"
-                                                    onError={(e) => {
-                                                        e.target.style.display = 'none';
-                                                        e.target.nextSibling.style.display = 'flex';
-                                                    }}
-                                                />
-                                            ) : null}
-                                            <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-slate-200 to-slate-300"
-                                                 style={{ display: project.images && project.images.length > 0 ? 'none' : 'flex' }}>
-                                                🏠
-                                            </div>
-                                        </div>
-                                        <div className="p-6">
-                                            <h3 className="text-2xl font-bold text-slate-900 mb-2">{project.name}</h3>
-                                            <p className="text-slate-600 mb-4">{project.location}</p>
-                                            <div className="flex justify-between items-center">
-                                                <div>
-                                                    <span className="text-sm text-slate-500">{project.free_lots_count} lotes disponibles</span>
-                                                    <div className="text-lg font-bold text-amber-400">
-                                                        {project.project_type?.name}
-                                                    </div>
-                                                </div>
-                                                <a
-                                                    href={`/proyecto/${project.id}`}
-                                                    className="bg-slate-900 text-white px-6 py-2 rounded-full font-semibold hover:bg-slate-800 transition-colors inline-flex items-center justify-center"
-                                                >
-                                                    Ver Detalles
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                ))
-                            ) : (
-                                // No projects state
-                                <div className="col-span-3 text-center py-12">
-                                    <p className="text-slate-500 text-lg">No hay proyectos disponibles en este momento.</p>
-                                </div>
-                            )}
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* ¿Por qué elegirnos? */}
-                <section id="nosotros" className="py-20 bg-slate-900 text-white">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                            <motion.div
-                                initial={{ opacity: 0, x: -50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8 }}
-                                viewport={{ once: true }}
-                            >
-                                <div className="h-96 bg-gradient-to-br from-slate-700 to-slate-800 rounded-2xl flex items-center justify-center text-8xl">
-                                    👥
-                                </div>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, x: 50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8 }}
-                                viewport={{ once: true }}
-                            >
-                                <h2 className="text-4xl font-bold mb-8">
-                                    ¿Por qué elegir <span className="text-amber-400">TerraInvest</span>?
-                                </h2>
-
-                                <div className="space-y-6">
-                                    <div className="flex items-start space-x-4">
-                                        <div className="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-slate-900 font-bold text-xl">
-                                            ✓
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-semibold mb-2">Más de 500 clientes satisfechos</h3>
-                                            <p className="text-slate-300">Confían en nosotros para hacer crecer su patrimonio</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start space-x-4">
-                                        <div className="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-slate-900 font-bold text-xl">
-                                            ✓
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-semibold mb-2">Asesoría personalizada</h3>
-                                            <p className="text-slate-300">Te acompañamos en cada paso de tu inversión</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start space-x-4">
-                                        <div className="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-slate-900 font-bold text-xl">
-                                            ✓
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-semibold mb-2">Proceso seguro y transparente</h3>
-                                            <p className="text-slate-300">Documentación clara y procesos legales garantizados</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start space-x-4">
-                                        <div className="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-slate-900 font-bold text-xl">
-                                            ✓
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-semibold mb-2">Experiencia en inversiones inmobiliarias</h3>
-                                            <p className="text-slate-300">Más de 10 años en el mercado inmobiliario</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Testimonios */}
-                <section id="testimonios" className="py-20 bg-slate-50">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <motion.div
-                            className="text-center mb-16"
-                            {...fadeInUp}
-                        >
-                            <h2 className="text-4xl font-bold text-slate-900 mb-4">
-                                Lo que dicen nuestros clientes
-                            </h2>
-                            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-                                Historias reales de éxito de inversionistas que confiaron en nosotros
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-                            variants={staggerContainer}
-                            initial="initial"
-                            whileInView="animate"
-                            viewport={{ once: true }}
-                        >
-                            {[
-                                {
-                                    name: "María González",
-                                    role: "Inversionista Privada",
-                                    content: "Invertí en Valle del Sol hace 2 años y mi terreno se ha valorizado un 35%. ¡Excelente decisión!",
-                                    rating: 5
-                                },
-                                {
-                                    name: "Carlos Rodríguez",
-                                    role: "Empresario",
-                                    content: "El proceso fue transparente y profesional. Mi familia ya vive en uno de sus proyectos.",
-                                    rating: 5
-                                },
-                                {
-                                    name: "Ana López",
-                                    role: "Arquitecta",
-                                    content: "Como profesional del sector, aprecio la calidad de sus terrenos y ubicaciones estratégicas.",
-                                    rating: 5
-                                }
-                            ].map((testimonial, index) => (
-                                <motion.div
-                                    key={index}
-                                    className="bg-white p-8 rounded-2xl shadow-lg"
-                                    variants={fadeInUp}
-                                    whileHover={{ y: -5 }}
-                                >
-                                    <div className="flex mb-4">
-                                        {[...Array(testimonial.rating)].map((_, i) => (
-                                            <span key={i} className="text-amber-400 text-xl">★</span>
-                                        ))}
-                                    </div>
-                                    <p className="text-slate-600 mb-6 italic">"{testimonial.content}"</p>
-                                    <div>
-                                        <h4 className="font-bold text-slate-900">{testimonial.name}</h4>
-                                        <p className="text-slate-500 text-sm">{testimonial.role}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* CTA Final */}
-                <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-amber-400/10 to-transparent"></div>
-                    <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8 }}
-                            viewport={{ once: true }}
-                        >
-                            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                                Haz crecer tu dinero invirtiendo en
-                                <span className="block text-amber-400">bienes raíces</span>
-                            </h2>
-                            <p className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto">
-                                No esperes más. Las mejores oportunidades se van rápido.
-                                <span className="text-amber-400 font-semibold">¡Contacta hoy mismo!</span>
-                            </p>
-
-                            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                                <motion.button
-                                    className="bg-green-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-400 transition-colors shadow-2xl flex items-center justify-center space-x-2"
-                                    whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(34, 197, 94, 0.3)" }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    <span>💬</span>
-                                    <span>Hablar por WhatsApp</span>
-                                </motion.button>
-                                <motion.button
-                                    className="bg-amber-400 text-slate-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-amber-300 transition-colors shadow-2xl"
-                                    whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(212, 175, 55, 0.3)" }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    Solicitar Información
-                                </motion.button>
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <a href="#properties" className="bg-white text-blue-600 px-8 py-3 rounded-md font-semibold hover:bg-gray-100 transition-colors">
+                                    Ver Propiedades
+                                </a>
+                                <a href="#contact" className="border-2 border-white text-white px-8 py-3 rounded-md font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                                    Contactar Agente
+                                </a>
                             </div>
-                        </motion.div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Services Section */}
+                <section id="services" className="py-16 bg-white dark:bg-gray-800">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Nuestros Servicios</h2>
+                            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                                Ofrecemos una amplia gama de servicios inmobiliarios para ayudarte en cada paso de tu búsqueda de hogar.
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div className="text-center p-6 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                </div>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Venta de Propiedades</h3>
+                                <p className="text-gray-600 dark:text-gray-300">
+                                    Ayudamos a vender tu propiedad al mejor precio del mercado.
+                                </p>
+                            </div>
+                            <div className="text-center p-6 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                                    </svg>
+                                </div>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Alquiler</h3>
+                                <p className="text-gray-600 dark:text-gray-300">
+                                    Encuentra el alquiler perfecto para ti y tu familia.
+                                </p>
+                            </div>
+                            <div className="text-center p-6 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Asesoría Legal</h3>
+                                <p className="text-gray-600 dark:text-gray-300">
+                                    Te acompañamos en todo el proceso legal de tu transacción.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Featured Properties */}
+                <section id="properties" className="py-16 bg-gray-50 dark:bg-gray-900">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Propiedades Destacadas</h2>
+                            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                                Descubre algunas de nuestras propiedades más exclusivas.
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <div className="h-48 bg-gray-300 dark:bg-gray-700 flex items-center justify-center">
+                                    <span className="text-gray-500 dark:text-gray-400">Imagen de Propiedad</span>
+                                </div>
+                                <div className="p-6">
+                                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Casa Moderna en Zona Norte</h3>
+                                    <p className="text-gray-600 dark:text-gray-300 mb-4">3 habitaciones, 2 baños, jardín amplio</p>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-2xl font-bold text-blue-600">$350,000</span>
+                                        <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                                            Ver Detalles
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <div className="h-48 bg-gray-300 dark:bg-gray-700 flex items-center justify-center">
+                                    <span className="text-gray-500 dark:text-gray-400">Imagen de Propiedad</span>
+                                </div>
+                                <div className="p-6">
+                                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Apartamento Centro Histórico</h3>
+                                    <p className="text-gray-600 dark:text-gray-300 mb-4">2 habitaciones, 1 baño, terraza</p>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-2xl font-bold text-blue-600">$180,000</span>
+                                        <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                                            Ver Detalles
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <div className="h-48 bg-gray-300 dark:bg-gray-700 flex items-center justify-center">
+                                    <span className="text-gray-500 dark:text-gray-400">Imagen de Propiedad</span>
+                                </div>
+                                <div className="p-6">
+                                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Villa con Piscina</h3>
+                                    <p className="text-gray-600 dark:text-gray-300 mb-4">4 habitaciones, 3 baños, piscina privada</p>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-2xl font-bold text-blue-600">$500,000</span>
+                                        <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                                            Ver Detalles
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Contact Section */}
+                <section id="contact" className="py-16 bg-white dark:bg-gray-800">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Contáctanos</h2>
+                            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                                ¿Listo para encontrar tu hogar ideal? Nuestro equipo de expertos está aquí para ayudarte.
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Información de Contacto</h3>
+                                <div className="space-y-4">
+                                    <div className="flex items-center">
+                                        <svg className="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        <span className="text-gray-600 dark:text-gray-300">Calle Principal 123, Ciudad</span>
+                                    </div>
+                                    <div className="flex items-center">
+                                        <svg className="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                        </svg>
+                                        <span className="text-gray-600 dark:text-gray-300">+1 (555) 123-4567</span>
+                                    </div>
+                                    <div className="flex items-center">
+                                        <svg className="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                        <span className="text-gray-600 dark:text-gray-300">info@realtyhub.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <form className="space-y-4">
+                                    <div>
+                                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre</label>
+                                        <input type="text" id="name" name="name" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+                                    </div>
+                                    <div>
+                                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                                        <input type="email" id="email" name="email" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+                                    </div>
+                                    <div>
+                                        <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Mensaje</label>
+                                        <textarea id="message" name="message" rows={4} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
+                                    </div>
+                                    <button type="submit" className="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                                        Enviar Mensaje
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
                 {/* Footer */}
-                <footer id="contacto" className="bg-slate-900 text-white py-16">
+                <footer className="bg-gray-900 text-white py-8">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                            <div className="col-span-1 md:col-span-2">
-                                <h3 className="text-2xl font-bold text-amber-400 mb-4">TerraInvest</h3>
-                                <p className="text-slate-300 mb-6 max-w-md">
-                                    Tu socio confiable para invertir en bienes raíces. Creamos oportunidades de crecimiento patrimonial con proyectos de alta calidad.
-                                </p>
-                                <div className="flex space-x-4">
-                                    <a href="#" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-slate-900 transition-colors">
-                                        <span className="text-sm">📘</span>
-                                    </a>
-                                    <a href="#" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-slate-900 transition-colors">
-                                        <span className="text-sm">🐦</span>
-                                    </a>
-                                    <a href="#" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-slate-900 transition-colors">
-                                        <span className="text-sm">📷</span>
-                                    </a>
-                                    <a href="#" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-slate-900 transition-colors">
-                                        <span className="text-sm">💼</span>
-                                    </a>
-                                </div>
+                        <div className="text-center">
+                            <h3 className="text-xl font-bold mb-4">RealtyHub</h3>
+                            <p className="text-gray-400 mb-4">Tu socio confiable en el mundo inmobiliario.</p>
+                            <div className="flex justify-center space-x-6">
+                                <a href="#" className="text-gray-400 hover:text-white">
+                                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" className="text-gray-400 hover:text-white">
+                                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" className="text-gray-400 hover:text-white">
+                                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                </a>
                             </div>
-
-                            <div>
-                                <h4 className="font-bold text-lg mb-4">Enlaces Rápidos</h4>
-                                <ul className="space-y-2">
-                                    <li><a href="#inicio" className="text-slate-300 hover:text-amber-400 transition-colors">Inicio</a></li>
-                                    <li><a href="#proyectos" className="text-slate-300 hover:text-amber-400 transition-colors">Proyectos</a></li>
-                                    <li><a href="#nosotros" className="text-slate-300 hover:text-amber-400 transition-colors">Nosotros</a></li>
-                                    <li><a href="#testimonios" className="text-slate-300 hover:text-amber-400 transition-colors">Testimonios</a></li>
-                                    <li><a href="#contacto" className="text-slate-300 hover:text-amber-400 transition-colors">Contacto</a></li>
-                                </ul>
-                            </div>
-
-                            <div>
-                                <h4 className="font-bold text-lg mb-4">Contacto</h4>
-                                <div className="space-y-3">
-                                    <div className="flex items-center space-x-3">
-                                        <span className="text-amber-400">📍</span>
-                                        <span className="text-slate-300">Av. Reforma 123, CDMX</span>
-                                    </div>
-                                    <div className="flex items-center space-x-3">
-                                        <span className="text-amber-400">📞</span>
-                                        <span className="text-slate-300">+52 55 1234 5678</span>
-                                    </div>
-                                    <div className="flex items-center space-x-3">
-                                        <span className="text-amber-400">✉️</span>
-                                        <span className="text-slate-300">info@terainvest.com</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="border-t border-slate-800 mt-12 pt-8 text-center">
-                            <p className="text-slate-400">
-                                © 2024 TerraInvest. Todos los derechos reservados. |
-                                <span className="text-amber-400"> Invirtiendo en tu futuro</span>
-                            </p>
+                            <p className="text-gray-400 mt-4">&copy; 2024 RealtyHub. Todos los derechos reservados.</p>
                         </div>
                     </div>
                 </footer>

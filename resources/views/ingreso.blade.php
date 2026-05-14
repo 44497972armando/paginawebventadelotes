@@ -1,11 +1,9 @@
-@php use App\Models\SiteSetting; @endphp
-<!DOCTYPE html>
+m<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ingresar - Lotes en Remate</title>
-<link rel="icon" type="image/x-icon" href="https://www.google.com/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -32,7 +30,7 @@
 
   
   .login-container { display: flex; width: 900px; max-width: 90%; background: var(--white); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); overflow: hidden; }
-  .login-image { flex: 1; background: url('{{ SiteSetting::get('login_bg_url', 'https://media.istockphoto.com/id/1205274326/es/foto/exhibici%C3%B3n-de-la-mano-masculina-ofreciendo-una-nueva-casa-de-ensue%C3%B1o-en-el-campo-vac%C3%ADo-con.jpg?s=1024x1024&w=is&k=20&c=sMxq9_MXgNZ-3wCR4YtqnJvhUewKPaeiovs8fi278Rc=') }}') center/cover no-repeat; position: relative; }
+  .login-image { flex: 1; background: url('https://media.istockphoto.com/id/1205274326/es/foto/exhibici%C3%B3n-de-la-mano-masculina-ofreciendo-una-nueva-casa-de-ensue%C3%B1o-en-el-campo-vac%C3%ADo-con.jpg?s=1024x1024&w=is&k=20&c=sMxq9_MXgNZ-3wCR4YtqnJvhUewKPaeiovs8fi278Rc=') center/cover no-repeat; position: relative; }
   .login-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(45,106,45,0.8), rgba(200,150,42,0.6)); pointer-events: none; }
   .login-image-content { position: absolute; bottom: 40px; left: 40px; right: 40px; z-index: 2; color: white; }
   .login-image-content h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
@@ -74,145 +72,154 @@
 
 
 <div class="login-container">
-  <div class="login-image" id="login_bg" style="cursor:pointer; background: url('{{ SiteSetting::get('login_bg_url', 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=2000') }}') center/cover no-repeat;">
+  <div class="login-image editable-bg" id="login_bg">
     <div class="login-image-content">
-      <h2 id="login_img_title" class="editable">{{ SiteSetting::get('login_img_title', 'Invierte en tu futuro') }}</h2>
-      <p id="login_img_desc" class="editable">{{ SiteSetting::get('login_img_desc', 'Accede a tu panel para gestionar tus consultas, pagos y revisar el estado de tus lotes.') }}</p>
+      <h2 id="login_title" class="editable">Invierte en tu futuro</h2>
+      <p id="login_desc" class="editable">Accede a tu panel para gestionar tus consultas, pagos y revisar el estado de tus lotes.</p>
     </div>
   </div>
   <div class="login-form-wrapper">
-    <div class="logo-wrap" id="logo_container" style="cursor:pointer;">
-      @if(SiteSetting::get('site_logo_url'))
-        <img src="{{ SiteSetting::get('site_logo_url') }}" class="logo-icon" style="object-fit:contain;">
-      @else
-        <svg class="logo-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="52" height="52" rx="8" fill="#2d6a2d"/>
-          <path d="M10 38 L10 22 L26 10 L42 22 L42 38 Z" fill="none" stroke="#7fca7f" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-      @endif
+    <div class="logo-wrap" id="login_logo_container" style="cursor:pointer;">
+      <svg id="login_logo_svg" class="logo-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="52" height="52" rx="8" fill="#2d6a2d"/>
+        <path d="M10 38 L10 22 L26 10 L42 22 L42 38 Z" fill="none" stroke="#7fca7f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M8 24 L26 8 L44 24" fill="none" stroke="#c8962a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="20" y="28" width="12" height="10" rx="1" fill="#7fca7f"/>
+        <path d="M14 38 L14 26 L20 26 L20 38" fill="#5aaa5a"/>
+      </svg>
+      <img id="login_logo_img" class="logo-icon" style="display:none; object-fit:contain;">
       <div class="logo-text">
-        <div class="brand editable" id="site_name">{{ SiteSetting::get('site_name', 'Lotes en remate') }}</div>
+        <div class="brand"><span id="login_brand_name" class="editable">Lotes</span><span id="login_brand_span" class="editable">enremate</span></div>
       </div>
     </div>
     
-    <h1 id="login_title" class="editable">{{ SiteSetting::get('login_title', 'Bienvenido de nuevo') }}</h1>
-    <p id="login_subtitle" class="subtitle editable">{{ SiteSetting::get('login_subtitle', 'Ingresa tus credenciales para acceder a tu cuenta.') }}</p>
+    <h1 id="login_h1" class="editable">Bienvenido de nuevo</h1>
+    <p id="login_subtitle" class="subtitle editable">Ingresa tus credenciales para acceder a tu cuenta.</p>
 
     <form action="/ingreso" method="POST">
       @csrf
       <div class="form-group">
-        <label id="lbl_user" class="editable">{{ SiteSetting::get('lbl_user', 'Usuario o Correo Electrónico') }}</label>
+        <label id="lbl_user" class="editable">Usuario o Correo Electrónico</label>
         <input type="text" id="username" name="username" placeholder="ejemplo@correo.com" required>
       </div>
       <div class="form-group">
-        <label id="lbl_pass" class="editable">{{ SiteSetting::get('lbl_pass', 'Contraseña') }}</label>
+        <label id="lbl_pass" class="editable">Contraseña</label>
         <input type="password" id="password" name="password" placeholder="••••••••" required>
       </div>
       <div class="form-options">
-        <label><input type="checkbox" name="remember"> <span id="lbl_remember" class="editable">{{ SiteSetting::get('lbl_remember', 'Recordarme') }}</span></label>
-        <a href="/recuperar" id="link_forgot" class="editable">{{ SiteSetting::get('link_forgot', '¿Olvidaste tu contraseña?') }}</a>
+        <label><input type="checkbox" name="remember"> <span id="lbl_remember" class="editable">Recordarme</span></label>
+        <a href="/recuperar" id="link_forgot" class="editable">¿Olvidaste tu contraseña?</a>
       </div>
-      <button type="submit" class="btn-submit editable" id="btn_login_submit">{{ SiteSetting::get('btn_login_submit', 'Ingresar') }}</button>
+      <button type="submit" class="btn-submit editable" id="btn_login_submit">Ingresar</button>
     </form>
     
     <div style="text-align:center; margin-top:20px; font-size:13px; color:var(--gray);">
-      <span id="lbl_staff" class="editable">{{ SiteSetting::get('lbl_staff', '¿Gestión de personal?') }}</span> <a href="/registro" id="link_register" class="editable" style="color:var(--green); font-weight:600; text-decoration:none; transition: color .2s;">{{ SiteSetting::get('link_register', 'Registrar Usuario') }}</a>
+      <span id="lbl_staff" class="editable">¿Gestión de personal?</span> <a href="/registro" id="link_register" class="editable" style="color:var(--green); font-weight:600; text-decoration:none; transition: color .2s;">Registrar Usuario</a>
     </div>
     
-    <a href="{{ url('/') }}" class="back-link editable" id="link_back">{{ SiteSetting::get('link_back', '← Volver al inicio') }}</a>
+    <a href="{{ url('/') }}" class="back-link editable" id="link_back">← Volver al inicio</a>
   </div>
 </div>
 
-<!-- INPUTS PARA CARGA DE IMÁGENES -->
-<input type="file" id="input_logo" style="display:none" accept="image/*">
-<input type="file" id="input_bg" style="display:none" accept="image/*">
+<!-- INPUTS OCULTOS -->
+<input type="file" id="upload-login-logo" style="display:none" accept="image/*">
+<input type="file" id="upload-login-bg" style="display:none" accept="image/*">
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    applySiteConfig();
     const isEditMode = new URLSearchParams(window.location.search).get('edit') === 'true';
     if (isEditMode) {
       document.body.classList.add('edit-mode');
-      const notice = document.createElement('div');
-      notice.innerHTML = '🛠️ MODO EDICIÓN ACTIVO - Clic en textos para editar. Clic en logo o fondo para cambiar imagen.';
-      notice.style = 'position:fixed; top:0; left:0; right:0; background:var(--gold); color:white; padding:8px; text-align:center; font-size:12px; font-weight:bold; z-index:9999;';
-      document.body.appendChild(notice);
-      
+      document.getElementById('edit-notice').style.display = 'block';
       initVisualEditor();
+      setupFileUploads();
     }
+
   });
 
-  function initVisualEditor() {
-    // Edición de textos
-    document.querySelectorAll('.editable').forEach(el => {
-      el.contentEditable = "true";
-      el.addEventListener('blur', () => {
-        saveToServer(el.id, el.innerText);
-      });
-      el.addEventListener('click', (e) => {
-        if(el.tagName === 'A' || el.tagName === 'BUTTON') e.preventDefault();
+  function setupFileUploads() {
+    document.getElementById('upload-login-logo').addEventListener('change', function(e) {
+      handleFileSelect(e, (base64) => {
+        let cfg = JSON.parse(localStorage.getItem('siteConfig')) || {};
+        cfg.logo_url = base64;
+        localStorage.setItem('siteConfig', JSON.stringify(cfg));
+        applySiteConfig();
       });
     });
 
-    // Carga de Logo
-    document.getElementById('logo_container').addEventListener('click', () => {
-      document.getElementById('input_logo').click();
-    });
-
-    document.getElementById('input_logo').addEventListener('change', function(e) {
-      handleImage(e, 'site_logo_url');
-    });
-
-    // Carga de Fondo
-    document.getElementById('login_bg').addEventListener('click', (e) => {
-      if(e.target === document.getElementById('login_bg')) {
-        document.getElementById('input_bg').click();
-      }
-    });
-
-    document.getElementById('input_bg').addEventListener('change', function(e) {
-      handleImage(e, 'login_bg_url');
+    document.getElementById('upload-login-bg').addEventListener('change', function(e) {
+      handleFileSelect(e, (base64) => {
+        let cfg = JSON.parse(localStorage.getItem('siteConfig')) || {};
+        cfg.login_bg = `url('${base64}')`;
+        localStorage.setItem('siteConfig', JSON.stringify(cfg));
+        applySiteConfig();
+      });
     });
   }
 
-  function handleImage(event, key) {
+  function handleFileSelect(event, callback) {
     const file = event.target.files[0];
     if (file) {
       const reader = new FileReader();
       reader.onload = function(e) {
-        const base64 = e.target.result;
-        saveToServer(key, base64);
-        // Actualizar vista previa
-        if (key === 'site_logo_url') location.reload(); // Recargar para ver logo nuevo
-        if (key === 'login_bg_url') {
-          document.getElementById('login_bg').style.backgroundImage = `url('${base64}')`;
-        }
+        callback(e.target.result);
       };
       reader.readAsDataURL(file);
     }
   }
 
-  function saveToServer(key, value) {
-    if (!key) return;
-    fetch('{{ route("admin.settings.saveAjax") }}', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-      },
-      body: JSON.stringify({ key, value })
-    })
-    .then(r => r.json())
-    .then(data => {
-      console.log('Guardado:', key);
-      const el = document.getElementById(key);
-      if (el) {
-        el.style.color = 'var(--green)';
-        setTimeout(() => el.style.color = '', 500);
-      }
+  function applySiteConfig() {
+    const cfg = JSON.parse(localStorage.getItem('siteConfig')) || {};
+    document.querySelectorAll('.editable').forEach(el => {
+      if (cfg[el.id]) el.innerHTML = cfg[el.id];
+    });
+
+    const bg = document.getElementById('login_bg');
+    if(cfg.login_bg) bg.style.backgroundImage = cfg.login_bg;
+
+    const logoImg = document.getElementById('login_logo_img');
+    const logoSvg = document.getElementById('login_logo_svg');
+    if (cfg.logo_url) {
+      logoImg.src = cfg.logo_url;
+      logoImg.style.display = 'block';
+      logoSvg.style.display = 'none';
+    }
+  }
+
+  function initVisualEditor() {
+    document.querySelectorAll('.editable').forEach(el => {
+      el.contentEditable = "true";
+      el.addEventListener('input', () => saveState());
+    });
+
+    const bg = document.getElementById('login_bg');
+    bg.addEventListener('click', () => {
+      document.getElementById('upload-login-bg').click();
+    });
+
+    document.getElementById('login_logo_container').addEventListener('click', () => {
+      document.getElementById('upload-login-logo').click();
+    });
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', e => {
+        if(el.type !== 'submit') e.preventDefault();
+      });
     });
   }
-</script>
 
+  function saveState() {
+    let cfg = JSON.parse(localStorage.getItem('siteConfig')) || {};
+    document.querySelectorAll('.editable').forEach(el => {
+      cfg[el.id] = el.innerHTML;
+    });
+    const bg = document.getElementById('login_bg');
+    if(bg.style.backgroundImage) cfg.login_bg = bg.style.backgroundImage;
+    localStorage.setItem('siteConfig', JSON.stringify(cfg));
+  }
+
+</script>
 
 
 
